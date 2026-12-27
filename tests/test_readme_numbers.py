@@ -51,7 +51,7 @@ def printed(pattern: str, output: str, command: str) -> str:
 
 def anchor(pattern: str) -> tuple[re.Match[str], int, str]:
     """Find the README sentence that states a figure, with its line number."""
-    for number, line in enumerate(README.read_text().splitlines(), start=1):
+    for number, line in enumerate(README.read_text(encoding="utf-8").splitlines(), start=1):
         m = re.search(pattern, line)
         if m:
             return m, number, line.strip()
